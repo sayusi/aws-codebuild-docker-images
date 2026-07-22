@@ -9,7 +9,6 @@ runtimes:
           - export JAVA_HOME="$JAVA_25_HOME"
           - export JRE_HOME="$JRE_25_HOME"
           - export JDK_HOME="$JDK_25_HOME"
-          - export GRADLE_VERSION="$GRADLE_9_VERSION"
           - |-
             for tool_path in "$JAVA_HOME"/bin/*;
              do tool=`basename "$tool_path"`;
@@ -19,6 +18,9 @@ runtimes:
                 && update-alternatives --install /usr/bin/$tool $tool $tool_path 20000;
               fi;
             done
+          - export GRADLE_VERSION=$GRADLE_9_VERSION
+          - unlink /usr/bin/gradle
+          - ln -s /usr/local/gradle-$GRADLE_9_VERSION/bin/gradle /usr/bin/gradle
       corretto21:
         commands:
           - echo "Installing corretto(OpenJDK) version 21 ..."
